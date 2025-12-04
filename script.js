@@ -1,28 +1,36 @@
+// Сначала определяем все элементы, которые нам нужны
+const answer1 = document.getElementById("answer1");
+const playMusicBtn = document.getElementById("playMusicBtn");
+const popup = document.getElementById("popup");
+
+// Функция воспроизведения музыки
 function playMusic() {
   const m = document.getElementById("bgmusic");
   m.volume = 0.7;
   m.play();
-  document.getElementById("playMusicBtn").style.visibility = "hidden";
+  playMusicBtn.style.visibility = "hidden";
 }
 
+// Показ всплывающего окна при неправильном ответе
 function showPopup() {
-  const p = document.getElementById("popup");
-  p.style.display = "block";
-  setTimeout(() => p.style.display = "none", 1500);
+  popup.style.display = "block";
+  setTimeout(() => popup.style.display = "none", 1500);
 }
 
+// Показ конкретного экрана
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
 
+// Проверка первого ответа
 function check1() {
   const val = answer1.value.trim().toLowerCase();
   if (val === "дянквуля") showScreen("screen2");
   else showPopup();
 }
 
-// === ФУНКЦИЯ ДЛЯ РАНДОМНЫХ ОТВЕТОВ ===
+// Генерация кнопок с рандомным порядком
 function generateButtons(elementId, rightFn, wrongFn, rightText, wrongText) {
   const container = document.getElementById(elementId);
   container.innerHTML = "";
@@ -33,11 +41,10 @@ function generateButtons(elementId, rightFn, wrongFn, rightText, wrongText) {
   ];
 
   arr.sort(() => Math.random() - 0.5);
-
   container.innerHTML = arr.join("<br>");
 }
 
-// ЭКРАНЫ
+// Переходы между экранами
 function to3() { showScreen("screen3"); }
 function to4() { showScreen("screen4"); }
 function to5() { showScreen("screen5"); }
@@ -48,9 +55,10 @@ function to9() { showScreen("screen9"); }
 function to10() { showScreen("screen10"); }
 function final() { showScreen("final"); }
 
+// Неправильный ответ
 function wrong() { showPopup(); }
 
-// Генерация
+// Когда страница загрузилась
 window.onload = () => {
   answer1.focus();
 
