@@ -73,3 +73,4 @@ window.onload = () => {
   generateButtons("q9","to10()","wrong()","пидораска","моя кремовпая булачк");
   generateButtons("q10","final()","wrong()","67","карина тв ебанутая нахуй");
 };
+
