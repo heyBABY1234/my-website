@@ -1,0 +1,57 @@
+#bgvideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+body {
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+}
+
+.screen {
+  display: none;
+  padding: 30px;
+  background: rgba(255,255,255,0.7);
+  width: 80%;
+  max-width: 500px;
+  margin: 40px auto;
+  border-radius: 20px;
+  opacity: 0;
+  transition: .5s;
+}
+
+.screen.active {
+  display: block;
+  opacity: 1;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.popup {
+  display: none;
+  background: rgba(0,0,0,.8);
+  color: white;
+  padding: 25px;
+  font-size: 30px;
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 15px;
+}
+
+/* КНОПКА ТОЛЬКО НА 1 ЭКРАНЕ */
+#playMusicBtn {
+  margin-top: 15px;
+}
